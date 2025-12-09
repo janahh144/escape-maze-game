@@ -4,12 +4,12 @@
 Room* rooms[MAX_ROOMS];
 int room_count = 0;
 
-// Jana: بناء الميْز الأساسي + توزيع EASY/HARD + Trap
+
 void init_basic_rooms() {
-    // مثال Maze بـ 4 غرف
+   
     room_count = 4;
 
-    // إنشاء الغرف
+    //building rooms
     rooms[0] = new Room{ 0, "Start",      0, false, nullptr, nullptr, 0 }; // EASY
     rooms[1] = new Room{ 1, "Easy Room",  0, false, nullptr, nullptr, 1 }; // EASY
     rooms[2] = new Room{ 2, "Trap Room",  1, true,  nullptr, nullptr, 2 }; // HARD + Trap
@@ -30,12 +30,12 @@ void init_basic_rooms() {
     rooms[2]->next1 = rooms[1];
     rooms[2]->next2 = nullptr;
 
-    // Exit → مفيش مخارج
+    // Exit 
     rooms[3]->next1 = nullptr;
     rooms[3]->next2 = nullptr;
 }
 
-// Jana: دالة طباعة تساعد باقي التيم في الديبج
+
 void print_room(const Room* room) {
     std::cout << "Room " << room->id << " - " << room->name << "\n";
     std::cout << "  Difficulty: " << (room->difficulty == 0 ? "EASY" : "HARD") << "\n";
@@ -45,7 +45,7 @@ void print_room(const Room* room) {
     std::cout << "  Next2: " << (room->next2 ? room->next2->id : -1) << "\n\n";
 }
 
-// Jana: تنظيف الذاكرة
+
 void free_rooms() {
     for (int i = 0; i < room_count; ++i) {
         delete rooms[i];
